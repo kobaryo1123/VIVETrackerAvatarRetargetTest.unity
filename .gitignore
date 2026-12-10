@@ -1,0 +1,35 @@
+# Unity-generated and local machine data
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Pp]rofilerCaptures/
+.codex/
+.vs/
+
+# IDE and generated project files
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity package backups and temporary exports
+Packages/manifest.json.*.bak
+*.tmp
+*.bak
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
