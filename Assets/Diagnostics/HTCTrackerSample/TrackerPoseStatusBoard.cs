@@ -20,6 +20,7 @@ public sealed class TrackerPoseStatusBoard : MonoBehaviour
 
     private readonly List<TrackerRow> rows = new();
     private Text statusText;
+    private TrackerAvatarCalibration calibration;
     private float nextRefreshTime;
 
     private void Start()
@@ -32,6 +33,7 @@ public sealed class TrackerPoseStatusBoard : MonoBehaviour
         }
 
         var manager = GetComponent<InputActionManager>();
+        calibration = GetComponentInChildren<TrackerAvatarCalibration>();
         AddRow(manager, "Waist", "WaistPosition", "Waist");
         AddRow(manager, "Left Foot", "LeftFootPosition", "LeftFoot");
         AddRow(manager, "Right Foot", "RightFootPosition", "RightFoot");
@@ -95,13 +97,12 @@ public sealed class TrackerPoseStatusBoard : MonoBehaviour
             }
         }
 
-        var trackerObject = GameObject.Find(transformName);
         rows.Add(new TrackerRow
         {
             label = label,
             actionName = actionName,
             action = action,
-            trackedTransform = trackerObject != null ? trackerObject.transform : null
+            trackedTransform = transform.Find(transformName)
         });
     }
 
@@ -124,7 +125,7 @@ public sealed class TrackerPoseStatusBoard : MonoBehaviour
             "HTC VIVE Tracker Input Probe",
             "InputActionManager: " + (GetComponent<InputActionManager>() != null ? "PRESENT" : "MISSING"),
             "Move one tracker; compare INPUT and OBJECT columns:",
-            ""
+            calibration != null ? calibration.Status : ""
         };
 
         foreach (var row in rows)
